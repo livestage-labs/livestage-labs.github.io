@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Studio &amp; Live Stage — Suite Musical</title>
+  <meta name="description" content="Suite de herramientas musicales para Valeton GP-200, M-VAVE y equipos de alabanza: Live Studio PC (Linux/Windows), Live Studio Android y Live Stage Android.">
+  <style>
+    :root {
+      --bg: #07080b;
+      --s1: #101218;
+      --s2: #181b24;
+      --border: rgba(255, 255, 255, 0.09);
+      --fg: #f4f6fb;
+      --muted: #94a3b8;
+      --red: #e11d48;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --ok: #22c55e;
+      --purple: #8b5cf6;
+      --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--fg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(225, 29, 72, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.16), transparent 44%),
+        radial-gradient(circle at 50% 95%, rgba(139, 92, 246, 0.12), transparent 45%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 42px 20px 72px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .sec-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 34px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .card {
+      background: rgba(16, 18, 24, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .card.pc { border-top: 3px solid var(--red); }
+    .card.ls-android { border-top: 3px solid var(--cyan); }
+    .card.stage-android { border-top: 3px solid var(--purple); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .pill-os {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .features li {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #dbe3f0;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--s2);
+      color: var(--fg);
+      transition: transform 0.14s, filter 0.14s;
+    }
+    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-cyan { background: var(--cyan); border-color: var(--cyan); color: #05131c; }
+    .btn-purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #090b10;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">● SUITE MUSICAL OPEN SOURCE</span>
+      <h1>Live Studio &amp; Live Stage</h1>
+      <p>Editores de pedalera y herramientas de escenario diseñadas para músicos en vivo: Valeton GP-200 en Linux/Windows, control inalámbrico desde Android y gestión completa para equipos de alabanza.</p>
+    </header>
+
+    <!-- 1. LIVE STUDIO PC (LINUX & WINDOWS) -->
+    <div class="sec-title">01 · Programa de Escritorio</div>
+    <article class="card pc">
+      <div class="card-top">
+        <div>
+          <h2>Live Studio PC — Valeton GP-200 Editor</h2>
+        </div>
+        <span class="pill-os">LINUX · WINDOWS 10/11</span>
+      </div>
+      <p class="desc">Editor nativo y completo para la pedalera <strong>Valeton GP-200</strong>. Controlá la cadena de señal en tiempo real, escenas, más de 300 efectos, modelos NAM, gabinetes IR, configuración global y firmware, y conectalo por Wi-Fi o Hotspot con tu teléfono.</p>
+      <ul class="features">
+        <li>USB-MIDI nativo (ALSA en Linux / WinMM en Windows)</li>
+        <li>Cadena de efectos arrastrable + escenas A-D</li>
+        <li>Gestor de NAM &amp; IRs + TONE3000</li>
+        <li>Control remoto inalámbrico para Live Studio Android</li>
+      </ul>
+      <pre>git clone https://github.com/cabreraguido2023-svg/gp200-mod-studio.git
+cd gp200-mod-studio
+# Linux: ./launch.sh   |   Windows: doble clic en launch_windows.bat</pre>
+      <div class="actions">
+        <a class="btn btn-red" href="https://github.com/cabreraguido2023-svg/gp200-mod-studio/actions/workflows/build-windows.yml" target="_blank" rel="noopener">⬇ Descargar Windows (.exe)</a>
+        <a class="btn" href="https://github.com/cabreraguido2023-svg/gp200-mod-studio" target="_blank" rel="noopener">Ver repositorio (Linux / Windows)</a>
+      </div>
+    </article>
+
+    <!-- 2 & 3. APPS ANDROID -->
+    <div class="sec-title">02 · Aplicaciones Android</div>
+    <div class="grid-2">
+      <!-- 2. LIVE STUDIO ANDROID -->
+      <article class="card ls-android">
+        <div class="card-top">
+          <h2>Live Studio Android</h2>
+          <span class="pill-os">ANDROID APK</span>
+        </div>
+        <p class="desc">Editor móvil de la <strong>Valeton GP-200</strong> y controlador inalámbrico de <strong>Live Studio PC</strong> (Windows y Linux). Conectá en 1 toque por Hotspot Android, Wi-Fi o cable USB-C OTG directo a la pedalera.</p>
+        <ul class="features">
+          <li>Pedalboard en curva S + perillas Glyph</li>
+          <li>Conexión 1-toque por Hotspot Android / Wi-Fi</li>
+          <li>USB-C OTG directo sin PC</li>
+          <li>TONE3000 + Modo Offline</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-cyan" href="https://raw.githubusercontent.com/cabreraguido2023-svg/gp200-mod-studio/main/GP200-Mod-Studio.apk">⬇ Descargar APK</a>
+          <a class="btn" href="https://github.com/cabreraguido2023-svg/gp200-mod-studio" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- 3. LIVE STAGE ANDROID -->
+      <article class="card stage-android">
+        <div class="card-top">
+          <h2>Live Stage Android</h2>
+          <span class="pill-os">ANDROID APK</span>
+        </div>
+        <p class="desc">App integral para equipos de alabanza y músicos en vivo: cancionero con transposición instantánea, eventos y setlists sincronizados, chats de equipo, pads ambientales y editor Bluetooth para pedaleras M-VAVE.</p>
+        <ul class="features">
+          <li>Cancionero WYSIWYG + transposición + capo</li>
+          <li>Chats de equipo y privados con roles</li>
+          <li>Pads ambientales worship + Afinador + Acordes</li>
+          <li>Editor M-VAVE BLE (KPT Pro, MK-300, Tank-G, Blackbox)</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-purple" href="https://raw.githubusercontent.com/cabreraguido2023-svg/live-stage/main/Live-Stage.apk">⬇ Descargar APK</a>
+          <a class="btn" href="https://github.com/cabreraguido2023-svg/live-stage" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      Desarrollado por <a href="https://github.com/cabreraguido2023-svg" target="_blank" rel="noopener">@cabreraguido2023-svg</a> · Actualizaciones automáticas por Hot UI OTA
+    </footer>
+  </div>
+</body>
+</html>
