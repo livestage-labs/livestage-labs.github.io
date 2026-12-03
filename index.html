@@ -337,9 +337,18 @@
       inset: -16px 6% -24px;
       z-index: -1;
       border-radius: 40px;
-      background: radial-gradient(ellipse at 50% 45%, rgba(245, 158, 11, 0.22) 0%, rgba(16, 185, 129, 0.14) 48%, transparent 74%);
+      background: radial-gradient(ellipse at 50% 45%, rgba(225, 29, 72, 0.2) 0%, rgba(245, 158, 11, 0.16) 46%, transparent 74%);
       filter: blur(36px);
       opacity: 0.9;
+      transition: background 0.45s var(--ease);
+    }
+    .pc-stage.vintage-active .pc-stage-glow {
+      background: radial-gradient(ellipse at 50% 45%, rgba(245, 194, 130, 0.34) 0%, rgba(194, 65, 12, 0.16) 48%, transparent 74%);
+    }
+    .pc-theme-switch-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
     }
     .pc-window {
       position: relative;
@@ -1063,19 +1072,25 @@
         <span>Español · English · Português</span>
       </div>
 
-      <!-- FULL-WIDTH PC EDITOR SCREENSHOT -->
-      <div class="pc-stage reveal">
+      <!-- FULL-WIDTH PC EDITOR SCREENSHOT (FLAGSHIP THEMES: COBALTO NOCTURNO & PERGAMINO VINTAGE) -->
+      <div class="pc-stage reveal" id="pcStage">
+        <div class="pc-theme-switch-wrap">
+          <div class="theme-switch" role="tablist" aria-label="Temas insignia en PC">
+            <button type="button" class="ts-btn active" id="btnPcDark" role="tab" aria-selected="true">Cobalto Nocturno</button>
+            <button type="button" class="ts-btn" id="btnPcVintage" role="tab" aria-selected="false">Pergamino Vintage</button>
+          </div>
+        </div>
         <div class="pc-stage-glow" aria-hidden="true"></div>
         <div class="pc-window">
           <div class="pc-window-bar">
             <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="win-title">Live Studio PC — 01-A LD TS MATCH DC30 · Menta Eléctrica</span>
-            <button type="button" class="zoom-btn" data-lightbox="assets/live-studio-pc.jpg" data-caption="Live Studio PC — Cadena de señal 3D, perillas al color de la skin y ficha técnica en vivo">
+            <span class="win-title" id="pcWinTitle">Live Studio PC — 01-A LD TS MATCH DC30 · Cobalto Nocturno</span>
+            <button type="button" class="zoom-btn" id="pcZoomBtn" data-lightbox="assets/live-studio-pc.jpg" data-caption="Live Studio PC — Tema insignia Cobalto Nocturno con skins 3D y perillas al color de cada skin">
               ⤢ Ampliar
             </button>
           </div>
-          <button type="button" class="pc-shot-btn" data-lightbox="assets/live-studio-pc.jpg" data-caption="Live Studio PC — Cadena de señal 3D, perillas al color de la skin y ficha técnica en vivo" aria-label="Ampliar captura de Live Studio PC">
-            <img src="assets/live-studio-pc.jpg" alt="Live Studio PC editando un preset Match DC30 con skins 3D y perillas doradas" />
+          <button type="button" class="pc-shot-btn" id="pcShotBtn" data-lightbox="assets/live-studio-pc.jpg" data-caption="Live Studio PC — Tema insignia Cobalto Nocturno con skins 3D y perillas al color de cada skin" aria-label="Ampliar captura de Live Studio PC">
+            <img id="pcShotImg" src="assets/live-studio-pc.jpg" alt="Live Studio PC en Cobalto Nocturno editando un preset Match DC30" />
           </button>
         </div>
       </div>
@@ -1210,19 +1225,19 @@
           <div class="phone-stage-glow" aria-hidden="true"></div>
 
           <div class="theme-switch" role="tablist" aria-label="Vista previa de tema en Android">
-            <button type="button" class="ts-btn active" id="btnPhoneDark" role="tab" aria-selected="true">Oscuro · Menta Eléctrica</button>
-            <button type="button" class="ts-btn" id="btnPhoneLight" role="tab" aria-selected="false">Claro · Crema Boutique</button>
+            <button type="button" class="ts-btn active" id="btnPhoneDark" role="tab" aria-selected="true">Cobalto Nocturno</button>
+            <button type="button" class="ts-btn" id="btnPhoneLight" role="tab" aria-selected="false">Pergamino Vintage</button>
           </div>
 
           <div class="phones-cluster">
             <div class="phone-device is-front" id="phoneDark" title="Tocá para ampliar o alternar tema">
               <div class="phone-screen">
-                <img src="assets/live-studio-android.jpg" alt="Live Studio Android tema oscuro conectado por PC Wi-Fi" />
+                <img src="assets/live-studio-android.jpg" alt="Live Studio Android en Cobalto Nocturno conectado por PC Wi-Fi" />
               </div>
             </div>
             <div class="phone-device is-back" id="phoneLight" title="Tocá para traer al frente">
               <div class="phone-screen">
-                <img src="assets/live-studio-android-light.jpg" alt="Live Studio Android tema crema claro conectado por PC Wi-Fi" />
+                <img src="assets/live-studio-android-light.jpg" alt="Live Studio Android en Pergamino Vintage conectado por PC Wi-Fi" />
               </div>
             </div>
           </div>
@@ -1456,6 +1471,38 @@
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox(); });
 
+    // Interactive Flagship PC Theme Switcher (Cobalto Nocturno / Pergamino Vintage)
+    const pcStage = document.getElementById("pcStage");
+    const btnPcDark = document.getElementById("btnPcDark");
+    const btnPcVintage = document.getElementById("btnPcVintage");
+    const pcShotImg = document.getElementById("pcShotImg");
+    const pcWinTitle = document.getElementById("pcWinTitle");
+    const pcZoomBtn = document.getElementById("pcZoomBtn");
+    const pcShotBtn = document.getElementById("pcShotBtn");
+    const setPcTheme = (mode) => {
+      const isVintage = mode === "vintage";
+      const src = isVintage ? "assets/live-studio-pc-vintage.jpg" : "assets/live-studio-pc.jpg";
+      const title = isVintage
+        ? "Live Studio PC — 01-A LD TS MATCH DC30 · Pergamino Vintage"
+        : "Live Studio PC — 01-A LD TS MATCH DC30 · Cobalto Nocturno";
+      const cap = isVintage
+        ? "Live Studio PC — Tema insignia Pergamino Vintage con skins 3D, cable trenzado y perillas doradas"
+        : "Live Studio PC — Tema insignia Cobalto Nocturno con skins 3D y perillas al color de cada skin";
+      pcStage.classList.toggle("vintage-active", isVintage);
+      btnPcDark.classList.toggle("active", !isVintage);
+      btnPcVintage.classList.toggle("active", isVintage);
+      btnPcDark.setAttribute("aria-selected", String(!isVintage));
+      btnPcVintage.setAttribute("aria-selected", String(isVintage));
+      pcShotImg.src = src;
+      pcWinTitle.textContent = title;
+      pcZoomBtn.dataset.lightbox = src;
+      pcZoomBtn.dataset.caption = cap;
+      pcShotBtn.dataset.lightbox = src;
+      pcShotBtn.dataset.caption = cap;
+    };
+    btnPcDark?.addEventListener("click", () => setPcTheme("dark"));
+    btnPcVintage?.addEventListener("click", () => setPcTheme("vintage"));
+
     // Interactive Dual-Phone Android Switcher
     const phoneStage = document.getElementById("phoneStage");
     const phoneDark = document.getElementById("phoneDark");
@@ -1483,14 +1530,14 @@
     btnPhoneLight.addEventListener("click", () => setAndroidTheme("light"));
     phoneDark.addEventListener("click", () => {
       if (androidTheme === "dark") {
-        openLightbox("assets/live-studio-android.jpg", "Live Studio Android — Tema Oscuro (Menta Eléctrica) conectado por PC Wi-Fi");
+        openLightbox("assets/live-studio-android.jpg", "Live Studio Android — Cobalto Nocturno conectado por PC Wi-Fi");
       } else {
         setAndroidTheme("dark");
       }
     });
     phoneLight.addEventListener("click", () => {
       if (androidTheme === "light") {
-        openLightbox("assets/live-studio-android-light.jpg", "Live Studio Android — Tema Claro (Crema Boutique) conectado por PC Wi-Fi");
+        openLightbox("assets/live-studio-android-light.jpg", "Live Studio Android — Pergamino Vintage conectado por PC Wi-Fi");
       } else {
         setAndroidTheme("light");
       }
