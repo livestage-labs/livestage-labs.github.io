@@ -1050,9 +1050,9 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3V12.5Z"/></svg>
           Descargar para Windows
         </a>
-        <a class="btn btn-lg" href="downloads/install_linux.sh" download>
+        <a class="btn btn-lg" href="#card-linux">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          Descargar para Linux
+          Instalar en Linux
         </a>
         <a class="btn btn-lg" href="#android">
           Ver App Android →
@@ -1120,7 +1120,7 @@
         </article>
 
         <!-- Linux Installer -->
-        <article class="install-card">
+        <article class="install-card" id="card-linux">
           <div class="ic-head">
             <div class="ic-os">
               <div class="os-badge" aria-hidden="true">
@@ -1128,21 +1128,26 @@
               </div>
               <div>
                 <h3>Linux</h3>
-                <p>Instalador automático para escritorio</p>
+                <p>Instalá desde terminal en una línea</p>
               </div>
             </div>
-            <span class="ver-pill">LINUX · 1 CLIC</span>
+            <span class="ver-pill">LINUX · TERMINAL</span>
           </div>
 
           <div class="ic-specs">
             <span class="spec-chip">Detección USB automática</span>
             <span class="spec-chip">Acceso en menú de apps</span>
-            <span class="spec-chip">Sin configuración manual</span>
+            <span class="spec-chip">Arch · Ubuntu · Fedora</span>
+          </div>
+
+          <div class="cmd-box" title="Pegá este comando en tu terminal">
+            <code id="linuxInstallCmd">curl -fsSL https://livestage-labs.github.io/downloads/install_linux.sh | bash</code>
+            <button type="button" class="copy-cmd-btn" id="btnCopyLinuxCmd">Copiar</button>
           </div>
 
           <div class="ic-actions">
             <a class="btn" href="downloads/install_linux.sh" download>
-              ⬇ Descargar para Linux
+              ⬇ Descargar install_linux.sh
             </a>
           </div>
         </article>
@@ -1549,6 +1554,28 @@
       } else {
         setAndroidTheme("light");
       }
+    });
+
+    // Copy Linux one-line terminal install command
+    const btnCopyLinuxCmd = document.getElementById("btnCopyLinuxCmd");
+    const linuxInstallCmd = document.getElementById("linuxInstallCmd");
+    btnCopyLinuxCmd?.addEventListener("click", async () => {
+      const cmd = linuxInstallCmd?.textContent?.trim() || "";
+      if (!cmd) return;
+      try {
+        await navigator.clipboard.writeText(cmd);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = cmd;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      btnCopyLinuxCmd.textContent = "✓ Copiado";
+      setTimeout(() => { btnCopyLinuxCmd.textContent = "Copiar"; }, 2200);
     });
 
     // Smooth scroll-reveal animations
